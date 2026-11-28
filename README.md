@@ -14,7 +14,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [carconnectivity](charts/carconnectivity) | `0.5.0` | Car telemetry data retrieval with plugin support (VW, ABRP, WebUI) |
 | [dawarich](charts/dawarich) | `0.20.0` | Self-hosted location history tracker and Google Timeline alternative |
 | [emby](charts/emby) | `0.4.1` | Emby media server for streaming movies, TV, music, and more |
-| [evcc](charts/evcc) | `0.2.0` | Local EV charging and home energy management |
+| [evcc](charts/evcc) | `0.3.0` | Local EV charging and home energy management |
 | [flowcus](charts/flowcus) | `0.5.1` | Lightweight NetFlow/IPFIX collector with embedded web UI and columnar storage |
 | [freeradius](charts/freeradius) | `0.4.1` | FreeRADIUS server with LDAP backend for WPA Enterprise and MAC authentication |
 | [ghostfolio](charts/ghostfolio) | `0.78.0` | Open source wealth management software |
