@@ -1,0 +1,28 @@
+{{ template "chart.header" . }}
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+{{ template "chart.description" . }}
+
+Manages a MikroTik RouterOS device over SSH and speaks MCP over streamable HTTP
+at `/mcp` (with a `/health` endpoint). Router credentials are provided through an
+existing Secret (`MIKROTIK_USERNAME` / `MIKROTIK_PASSWORD`); the non-secret host
+and all policy toggles come from values. Use `mikrotik.readOnly: true` together
+with a read-only RouterOS account — the account's permissions, not the MCP tool
+catalogue, are the real write-protection.
+
+Optionally fronted by a Gateway API `HTTPRoute` and gated by an Envoy Gateway
+`apiKeyAuth` `SecurityPolicy` (bearer token).
+
+{{ template "chart.homepageLine" . }}
+
+{{ template "chart.maintainersSection" . }}
+
+{{ template "chart.sourcesSection" . }}
+
+{{ template "chart.requirementsSection" . }}
+
+{{ template "chart.valuesSection" . }}
+
+{{ template "helm-docs.versionFooter" . }}

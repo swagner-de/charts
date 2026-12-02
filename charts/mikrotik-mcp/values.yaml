@@ -1,0 +1,57 @@
+# -- bjw-s common global options
+global:
+  createDefaultServiceAccount: false
+
+# -- Container image. Tag defaults to the chart appVersion when left empty.
+image:
+  repository: ghcr.io/wiresage/mikrotik-mcp
+  tag: ""
+
+mikrotik:
+  # -- RouterOS device IP/hostname the server connects to over SSH (non-secret).
+  host: "CHANGEME"
+  # -- SSH port of the RouterOS device.
+  sshPort: "22"
+  # -- Expose only tools that do not modify RouterOS or its file store.
+  readOnly: true
+  # -- Redact recognized credentials and private key material from client-visible output.
+  sensitiveHiding: true
+  # -- Name of an existing Secret providing MIKROTIK_USERNAME and MIKROTIK_PASSWORD.
+  existingSecret: ""
+
+http:
+  # -- Comma-separated Host header allowlist (DNS-rebinding protection). Set to
+  #    the external hostname(s) when reached through a gateway/reverse proxy.
+  allowedHosts: ""
+  # -- Comma-separated Origin header allowlist for browser-based clients.
+  allowedOrigins: ""
+  # -- Comma-separated client IP/CIDR allowlist. Usually left empty when fronted
+  #    by a gateway that terminates auth (the client IP seen is the proxy's).
+  allowedIps: ""
+
+# -- Envoy Gateway apiKeyAuth SecurityPolicy guarding the HTTPRoute with a bearer
+#    token. Disabled by default; enable and wire the credential Secret per cluster.
+securityPolicy:
+  enabled: false
+  # -- Name of the Secret holding the accepted bearer credential(s).
+  credentialSecretName: ""
+  # -- Header to extract the credential from.
+  extractFromHeader: Authorization
+
+# -- Standard bjw-s Gateway API HTTPRoute configuration (disabled by default).
+route:
+  main:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+
+controllers:
+  main:
+    containers:
+      main:
+        resources:
+          requests:
+            cpu: 25m
+            memory: 96Mi
+          limits:
+            memory: 256Mi
