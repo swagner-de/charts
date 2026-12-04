@@ -1,6 +1,6 @@
 # splitpro
 
-![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.2.0](https://img.shields.io/badge/AppVersion-v2.2.0-informational?style=flat-square)
+![Version: 0.6.0](https://img.shields.io/badge/Version-0.6.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.2.0](https://img.shields.io/badge/AppVersion-v2.2.0-informational?style=flat-square)
 SplitPro — self-hosted open source alternative to Splitwise for sharing expenses
 
 ## Features
@@ -104,7 +104,7 @@ helm install splitpro oci://ghcr.io/swagner-de/charts/splitpro
 | postgres.database | string | `"splitpro"` |  |
 | postgres.enabled | bool | `true` | Enable the bundled PostgreSQL container |
 | postgres.image.repository | string | `"ossapps/postgres"` |  |
-| postgres.image.tag | string | `"18.3-trixie"` |  |
+| postgres.image.tag | string | `"18.7-trixie"` |  |
 | postgres.password | string | `"CHANGEME"` |  |
 | postgres.passwordSecret.name | string | `""` |  |
 | postgres.user | string | `"splitpro"` |  |
