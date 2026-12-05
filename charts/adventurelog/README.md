@@ -1,6 +1,6 @@
 # adventurelog
 
-![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.14.0](https://img.shields.io/badge/AppVersion-v0.14.0-informational?style=flat-square)
+![Version: 1.3.1](https://img.shields.io/badge/Version-1.3.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.14.0](https://img.shields.io/badge/AppVersion-v0.14.0-informational?style=flat-square)
 Self-hosted travel companion to log trips, plan itineraries, and map your adventures
 **Homepage:** <https://adventurelog.app/>
 
@@ -99,9 +99,9 @@ helm install adventurelog oci://ghcr.io/swagner-de/charts/adventurelog
 | envFromSecrets | list | `[]` | Existing secrets injected as environment variables into the backend container. Use this to provide SECRET_KEY / DJANGO_ADMIN_PASSWORD from an ExternalSecret. Each entry: {name: <secret>, optional: <bool>}. Set optional: true for a secret that may not exist yet (e.g. an ExternalSecret pending its upstream item). |
 | ingress | object | `{"main":{"enabled":false}}` | Ingress configuration (disabled by default; prefer the Gateway API `route`) |
 | ingress.main.enabled | bool | `false` | Enable ingress |
-| memcached | object | `{"image":{"repository":"docker.io/library/memcached","tag":"1.6.45-alpine"},"memoryLimitMb":64}` | In-pod memcached cache sidecar. Django caches at 127.0.0.1:11211 (hardcoded upstream), so this must run in the same pod. Runs non-root (no -u flag). |
+| memcached | object | `{"image":{"repository":"docker.io/library/memcached","tag":"1.6.46-alpine"},"memoryLimitMb":64}` | In-pod memcached cache sidecar. Django caches at 127.0.0.1:11211 (hardcoded upstream), so this must run in the same pod. Runs non-root (no -u flag). |
 | memcached.image.repository | string | `"docker.io/library/memcached"` | memcached image repository |
-| memcached.image.tag | string | `"1.6.45-alpine"` | memcached image tag |
+| memcached.image.tag | string | `"1.6.46-alpine"` | memcached image tag |
 | memcached.memoryLimitMb | int | `64` | memcached memory limit in MB (-m) |
 | networkPolicy | object | `{"enabled":true,"gatewayNamespace":"envoy-gateway-system"}` | NetworkPolicy configuration. When enabled, restricts the pod to: ingress from the gateway namespace (to the frontend/backend ports), and egress to DNS, the CNPG database, and outbound HTTP(S) (first-run country data, geocoding, OIDC, email). |
 | networkPolicy.enabled | bool | `true` | Create a NetworkPolicy for the app pod |
