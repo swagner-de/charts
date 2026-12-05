@@ -51,7 +51,7 @@ memcached:
     repository: docker.io/library/memcached
     # renovate: image=docker.io/library/memcached
     # -- memcached image tag
-    tag: 1.6.45-alpine
+    tag: 1.6.46-alpine
   # -- memcached memory limit in MB (-m)
   memoryLimitMb: 64
 
