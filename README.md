@@ -23,7 +23,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [homepage](charts/homepage) | `0.18.1` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.6.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.31.0` | Self-hosted photo and video backup solution with machine learning |
-| [invidious](charts/invidious) | `0.19.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
+| [invidious](charts/invidious) | `0.20.0` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.5.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.3.4` | Self-hosted sync server for the Joplin note-taking app |
 | [linkwarden](charts/linkwarden) | `0.15.0` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
@@ -43,7 +43,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [skel](charts/skel) | `0.5.0` | Skeleton chart template for creating new charts |
 | [splitpro](charts/splitpro) | `0.6.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [tuwunel](charts/tuwunel) | `0.3.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
-| [vikunja](charts/vikunja) | `0.8.2` | Self-hosted to-do list and task management application |
+| [vikunja](charts/vikunja) | `0.9.0` | Self-hosted to-do list and task management application |
 | [wanderer](charts/wanderer) | `0.16.0` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.3.1` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.16.2` | Zigbee-to-MQTT bridge for smart home devices |
