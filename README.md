@@ -10,7 +10,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [adguard-home](charts/adguard-home) | `0.12.1` | DNS-level ad and tracker blocking with optional Prometheus exporter |
 | [adventurelog](charts/adventurelog) | `1.3.1` | Self-hosted travel companion to log trips, plan itineraries, and map your adventures |
 | [akvorado](charts/akvorado) | `0.7.0` | NetFlow/IPFIX/sFlow collector with ClickHouse analytics |
-| [arr-stack](charts/arr-stack) | `0.17.0` | Media automation stack with Sonarr, Radarr, Prowlarr, Bazarr, Flaresolverr, Configarr, and UmlautAdaptarr |
+| [arr-stack](charts/arr-stack) | `0.17.1` | Media automation stack with Sonarr, Radarr, Prowlarr, Bazarr, Flaresolverr, Configarr, and UmlautAdaptarr |
 | [carconnectivity](charts/carconnectivity) | `0.5.0` | Car telemetry data retrieval with plugin support (VW, ABRP, WebUI) |
 | [dawarich](charts/dawarich) | `0.21.2` | Self-hosted location history tracker and Google Timeline alternative |
 | [emby](charts/emby) | `0.4.2` | Emby media server for streaming movies, TV, music, and more |
@@ -44,7 +44,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [splitpro](charts/splitpro) | `0.6.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [tuwunel](charts/tuwunel) | `0.3.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
 | [vikunja](charts/vikunja) | `0.9.0` | Self-hosted to-do list and task management application |
-| [wanderer](charts/wanderer) | `0.16.0` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
+| [wanderer](charts/wanderer) | `0.17.0` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.3.1` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.16.2` | Zigbee-to-MQTT bridge for smart home devices |
 <!-- charts-table-end -->
