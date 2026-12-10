@@ -31,7 +31,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [mealie](charts/mealie) | `0.40.0` | Self-hosted recipe manager and meal planner |
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.1.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.5.1` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
-| [mtls-socks](charts/mtls-socks) | `0.3.2` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
+| [mtls-socks](charts/mtls-socks) | `0.4.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
 | [music-assistant](charts/music-assistant) | `0.6.8` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.5.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.90.0` | Document management system with OCR and full-text search |
