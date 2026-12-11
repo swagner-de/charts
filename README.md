@@ -20,7 +20,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [ghostfolio](charts/ghostfolio) | `0.82.0` | Open source wealth management software |
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.5.0` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.31.3` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
-| [homepage](charts/homepage) | `0.18.1` | Customizable application dashboard for your homelab |
+| [homepage](charts/homepage) | `0.19.0` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.6.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.31.0` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.20.0` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
