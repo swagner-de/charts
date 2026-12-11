@@ -89,7 +89,7 @@ jobs:
         uses: appany/helm-oci-chart-releaser@v0.5.0
         with:
           name: ${{ matrix.charts.chart_name }}
-          repository: swagner-de/charts/
+          repository: swagner-de/charts
           registry: ghcr.io
           path: ${{ matrix.charts.chart_path }}
           registry_username: ${{ github.actor }}
