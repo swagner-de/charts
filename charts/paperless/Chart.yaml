@@ -2,12 +2,12 @@ apiVersion: v2
 name: paperless
 description: Document management system with OCR and full-text search
 type: application
-version: 0.91.0
+version: 0.92.0
 home: https://docs.paperless-ngx.com/
 sources:
   - https://github.com/swagner-de/charts
 # renovate: image=ghcr.io/paperless-ngx/paperless-ngx
-appVersion: '3.5.1'
+appVersion: '3.6.0'
 dependencies:
   - name: common
     version: 5.4.0
