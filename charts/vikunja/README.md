@@ -1,6 +1,6 @@
 # vikunja
 
-![Version: 0.9.0](https://img.shields.io/badge/Version-0.9.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.0](https://img.shields.io/badge/AppVersion-2.8.0-informational?style=flat-square)
+![Version: 0.10.0](https://img.shields.io/badge/Version-0.10.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.0](https://img.shields.io/badge/AppVersion-2.8.0-informational?style=flat-square)
 Self-hosted to-do list and task management application
 **Homepage:** <https://vikunja.io/>
 
@@ -21,8 +21,8 @@ helm install vikunja oci://ghcr.io/swagner-de/charts/vikunja
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://bjw-s-labs.github.io/helm-charts/ | common | 5.3.0 |
-| oci://registry-1.docker.io/cloudpirates | postgres | 0.23.0 |
+| https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
+| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.0 |
 
 ## Values
 
