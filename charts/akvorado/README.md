@@ -189,6 +189,6 @@ Configure IPFIX traffic-flow on RouterOS 7:
 
 ## Maintainers
 
-| Name | Email | URL |
+| Name | Email | Url |
 | ---- | ------ | --- |
 | swagner-de | <swagner-de@users.noreply.github.com> |  |
