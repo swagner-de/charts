@@ -1,6 +1,6 @@
 # akvorado
 
-![Version: 0.8.0](https://img.shields.io/badge/Version-0.8.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.1](https://img.shields.io/badge/AppVersion-2.4.1-informational?style=flat-square)
+![Version: 0.9.0](https://img.shields.io/badge/Version-0.9.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.1](https://img.shields.io/badge/AppVersion-2.4.1-informational?style=flat-square)
 NetFlow/IPFIX/sFlow collector with ClickHouse analytics
 **Homepage:** <https://github.com/akvorado/akvorado>
 
@@ -65,7 +65,11 @@ helm install akvorado oci://ghcr.io/swagner-de/charts/akvorado
 | clickhouse.auth.username | string | `"akvorado"` | ClickHouse username for akvorado |
 | clickhouse.maxMemoryUsage | int | `0` | Maximum server memory usage (bytes, 0 = auto) |
 | clickhouse.persistence.size | string | `"50Gi"` | Storage size for ClickHouse data |
-| console | object | `{"replicas":1}` | Console configuration |
+| console | object | `{"persistence":{"enabled":false,"existingClaim":"","size":"1Gi","storageClass":""},"replicas":1}` | Console configuration |
+| console.persistence.enabled | bool | `false` | Persist the console database holding user-saved filters. Akvorado defaults to in-memory SQLite, so without this every saved filter is lost when the console pod restarts (including on each helm upgrade). Keep console.replicas at 1 when enabled: the volume is RWO and SQLite does not support concurrent writers across pods. |
+| console.persistence.existingClaim | string | `""` | Existing PVC to use instead of creating one |
+| console.persistence.size | string | `"1Gi"` | Storage size for the console SQLite database |
+| console.persistence.storageClass | string | `""` | StorageClass for the console database volume |
 | console.replicas | int | `1` | Number of console replicas |
 | existingSecret | string | `""` | Existing secret containing credentials (keys: snmpCommunity, ipInfoToken) When set, the chart reads SNMP community and GeoIP token from this secret. |
 | geoip | object | `{"enabled":false,"existingSecret":"","maxmindEditionIds":"GeoLite2-ASN GeoLite2-Country","provider":"maxmind"}` | GeoIP database configuration |
@@ -185,6 +189,6 @@ Configure IPFIX traffic-flow on RouterOS 7:
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | swagner-de | <swagner-de@users.noreply.github.com> |  |

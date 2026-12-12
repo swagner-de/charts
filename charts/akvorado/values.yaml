@@ -136,6 +136,19 @@ outlet:
 console:
   # -- Number of console replicas
   replicas: 1
+  persistence:
+    # -- Persist the console database holding user-saved filters. Akvorado
+    # defaults to in-memory SQLite, so without this every saved filter is lost
+    # when the console pod restarts (including on each helm upgrade).
+    # Keep console.replicas at 1 when enabled: the volume is RWO and SQLite
+    # does not support concurrent writers across pods.
+    enabled: false
+    # -- Storage size for the console SQLite database
+    size: 1Gi
+    # -- StorageClass for the console database volume
+    storageClass: ""
+    # -- Existing PVC to use instead of creating one
+    existingClaim: ""
 
 # -- NetworkPolicy configuration
 networkPolicies:
