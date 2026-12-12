@@ -655,7 +655,22 @@ persistence:
           - path: /var/lib/kafka/data
 
   console-db:
+{{- if .Values.console.persistence.enabled }}
+{{- if .Values.console.persistence.existingClaim }}
+    type: persistentVolumeClaim
+    existingClaim: {{ .Values.console.persistence.existingClaim }}
+{{- else }}
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: {{ .Values.console.persistence.size }}
+    {{- with .Values.console.persistence.storageClass }}
+    storageClass: {{ . }}
+    {{- end }}
+    retain: true
+{{- end }}
+{{- else }}
     type: emptyDir
+{{- end }}
     advancedMounts:
       console:
         main:
@@ -776,7 +791,18 @@ configMaps:
           {{- with .Values.akvorado.outlet.core }}
           core: {{ . | toYaml | nindent 12 }}
           {{- end }}
-        console: {{ .Values.akvorado.console | toYaml | nindent 10 }}
+        {{- /*
+          When the console volume is persistent, point akvorado's database
+          component at a file on it. Akvorado otherwise defaults to
+          "file::memory:?cache=shared", which drops saved filters on restart.
+          Anything the user sets under akvorado.console.database still wins.
+        */}}
+        {{- $consoleCfg := deepCopy .Values.akvorado.console }}
+        {{- if .Values.console.persistence.enabled }}
+        {{- $dbDefaults := dict "driver" "sqlite" "dsn" "/run/akvorado/console.sqlite" }}
+        {{- $_ := set $consoleCfg "database" (merge (default (dict) $consoleCfg.database) $dbDefaults) }}
+        {{- end }}
+        console: {{ $consoleCfg | toYaml | nindent 10 }}
 
   clickhouse-config:
     enabled: true
