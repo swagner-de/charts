@@ -58,4 +58,6 @@ jobs:
           kubectl wait --for=condition=Available deployment --all -n cert-manager --timeout=300s
 
       - name: Run chart-testing (install)
-        run: ct install --config .github/ct.yaml
+        # Helm's 5m default --wait timeout can be too tight for charts that
+        # run DB migrations/seeds on first boot (e.g. sure); give more room.
+        run: ct install --config .github/ct.yaml --helm-extra-args '--timeout 600s'
