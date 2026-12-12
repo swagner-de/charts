@@ -1,0 +1,329 @@
+{{- define "hardcoded" -}}
+
+{{ if and .Values.cnpg.enabled .Values.postgres.enabled }}
+{{ fail "postgres cannot be used via the packaged subchart and CNPG at the same time" }}
+{{- end }}
+
+{{- if and (not .Values.redis.enabled) (not (and .Values.redis.external.host .Values.redis.external.secretKeyRef)) }}
+{{ fail "redis.external.host and redis.external.secretKeyRef must be set when the packaged redis subchart is disabled" }}
+{{- end }}
+
+global:
+  alwaysAppendIdentifierToResourceName: true
+  createDefaultServiceAccount: false
+
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+
+{{- $cnpgName := .Values.cnpg.clusterName }}
+{{- if .Values.cnpg.prependReleaseName }}
+{{- if contains .Chart.Name .Release.Name }}
+{{- $cnpgName = printf "%s-%s" .Release.Name .Values.cnpg.clusterName }}
+{{- else }}
+{{- $cnpgName = printf "%s-%s-%s" .Release.Name .Chart.Name .Values.cnpg.clusterName }}
+{{- end }}
+{{- end }}
+
+controllers:
+  main:
+    initContainers:
+      # Rack parses multipart uploads (CSV/PDF imports) into Tempfiles under
+      # Ruby's Dir.tmpdir. With readOnlyRootFilesystem, the /rails/tmp emptyDir
+      # is group-writable but lacks the sticky bit, so Ruby refuses to use it.
+      # Pre-create a private (0700, uid-owned) subdir that Ruby accepts; TMPDIR
+      # points the app and worker at it.
+      init-tmpdir:
+        enabled: true
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        image:
+          repository: ghcr.io/we-promise/sure
+          tag: {{ .Chart.AppVersion | quote }}
+        command: ["/bin/sh", "-c"]
+        args:
+          - mkdir -p /rails/tmp/private && chmod 0700 /rails/tmp/private
+    containers:
+      # Rails/Puma web server. Serves the UI, API and MCP endpoint on :3000.
+      # The entrypoint also runs `bin/rails db:prepare` on boot, so the startup
+      # probe is lenient.
+      app: &appContainer
+        enabled: true
+        securityContext: &secctx
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+        image:
+          repository: ghcr.io/we-promise/sure
+          tag: {{ .Chart.AppVersion | quote }}
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        env: &env
+          SELF_HOSTED: "true"
+          ONBOARDING_STATE: {{ .Values.onboardingState | quote }}
+          TMPDIR: /rails/tmp/private
+{{- with .Values.appDomain }}
+          APP_DOMAIN: {{ . | quote }}
+{{- end }}
+{{- with .Values.webauthn.rpId }}
+          WEBAUTHN_RP_ID: {{ . | quote }}
+{{- end }}
+{{- with .Values.webauthn.allowedOrigins }}
+          WEBAUTHN_ALLOWED_ORIGINS: {{ . | quote }}
+{{- end }}
+          # Database
+{{- if .Values.postgres.enabled }}
+          DB_HOST: {{ printf "%s-postgres" .Release.Name | quote }}
+          DB_PORT: "5432"
+          POSTGRES_USER: {{ .Values.postgres.auth.username | quote }}
+          POSTGRES_DB: {{ .Values.postgres.auth.database | quote }}
+          POSTGRES_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: {{ printf "%s-postgres" .Release.Name | quote }}
+                key: postgres-password
+{{- end }}
+{{- if .Values.cnpg.enabled }}
+          DB_HOST:
+            valueFrom:
+              secretKeyRef:
+                name: {{ printf "%s-app" $cnpgName | quote }}
+                key: host
+          DB_PORT: "5432"
+          POSTGRES_DB:
+            valueFrom:
+              secretKeyRef:
+                name: {{ printf "%s-app" $cnpgName | quote }}
+                key: dbname
+          POSTGRES_USER:
+            valueFrom:
+              secretKeyRef:
+                name: {{ printf "%s-app" $cnpgName | quote }}
+                key: username
+          POSTGRES_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: {{ printf "%s-app" $cnpgName | quote }}
+                key: password
+{{- end }}
+          # Redis — Sidekiq broker and Rails cache store.
+          REDIS_URL:
+            dependsOn:
+              - REDIS_HOST
+              - REDIS_PASSWORD
+            value: "redis://:$(REDIS_PASSWORD)@$(REDIS_HOST):6379/1"
+{{- if .Values.redis.enabled }}
+          REDIS_HOST: {{ printf "%s-redis" .Release.Name | quote }}
+          REDIS_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+{{-   if and .Values.redis.auth.existingSecret .Values.redis.auth.existingSecretPasswordKey }}
+                name: {{ .Values.redis.auth.existingSecret }}
+                key: {{ .Values.redis.auth.existingSecretPasswordKey }}
+{{-   else }}
+                name: {{ printf "%s-redis" .Release.Name | quote }}
+                key: redis-password
+{{-   end }}
+{{- else }}
+          REDIS_HOST: {{ .Values.redis.external.host | quote }}
+          REDIS_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.redis.external.secretKeyRef.name | quote }}
+                key: {{ .Values.redis.external.secretKeyRef.key | quote }}
+{{- end }}
+{{- range $k, $v := .Values.config }}
+          {{ $k }}: {{ $v | quote }}
+{{- end }}
+        envFrom: &envFrom
+{{- if .Values.secrets.app.enabled }}
+          - secretRef:
+              identifier: app
+{{- end }}
+{{- range .Values.envFromSecrets }}
+          - secretRef:
+              name: {{ .name }}
+{{- if .optional }}
+              optional: true
+{{- end }}
+{{- end }}
+        probes:
+          liveness: &appProbe
+            enabled: true
+            custom: true
+            spec: &appProbeSpec
+              httpGet:
+                path: /up
+                port: 3000
+              initialDelaySeconds: 30
+              periodSeconds: 15
+              timeoutSeconds: 5
+              successThreshold: 1
+              failureThreshold: 5
+          readiness: *appProbe
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              <<: *appProbeSpec
+              # First start runs db:prepare (migrate or create+seed); give it room.
+              initialDelaySeconds: 20
+              periodSeconds: 10
+              failureThreshold: 60
+      # Sidekiq background worker. Same image, shares the storage/tmp volumes
+      # with the app container so imports and generated exports are visible to
+      # both. The image entrypoint only runs db:prepare for the `./bin/rails
+      # server` command, so overriding args here skips it, same as the app.
+      worker:
+        <<: *appContainer
+        args: ["bundle", "exec", "sidekiq"]
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        env: *env
+        envFrom: *envFrom
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              exec:
+                command: ["sh", "-c", "pgrep -f sidekiq"]
+              initialDelaySeconds: 30
+              periodSeconds: 30
+              timeoutSeconds: 10
+              failureThreshold: 5
+          readiness:
+            enabled: false
+          startup:
+            enabled: false
+
+service:
+  main:
+    controller: main
+    primary: true
+    ports:
+      http:
+        port: 3000
+        protocol: HTTP
+
+ingress:
+  main:
+    enabled: false
+
+secrets:
+  app:
+    enabled: {{ .Values.secrets.app.enabled }}
+    stringData: {{ .Values.secrets.app.stringData | toYaml | nindent 6 }}
+
+persistence:
+  # Active Storage uploads — must survive restarts, shared by both containers.
+  storage:
+    enabled: {{ .Values.persistence.storage.enabled }}
+    {{- with .Values.persistence.storage.existingClaim }}
+    existingClaim: {{ . | quote }}
+    {{- end }}
+    accessMode: {{ .Values.persistence.storage.accessMode }}
+    size: {{ .Values.persistence.storage.size }}
+    {{- with .Values.persistence.storage.storageClass }}
+    storageClass: {{ . | quote }}
+    {{- end }}
+    advancedMounts:
+      main:
+        app:
+          - path: /rails/storage
+        worker:
+          - path: /rails/storage
+  # Rails tmp (pids, cache, sockets) — ephemeral.
+  tmp:
+    type: emptyDir
+    advancedMounts:
+      main:
+        init-tmpdir:
+          - path: /rails/tmp
+        app:
+          - path: /rails/tmp
+        worker:
+          - path: /rails/tmp
+  log:
+    type: emptyDir
+    advancedMounts:
+      main:
+        app:
+          - path: /rails/log
+        worker:
+          - path: /rails/log
+
+{{- if .Values.networkPolicy.enabled }}
+networkpolicies:
+  main:
+    controller: main
+    policyTypes:
+      - Ingress
+      - Egress
+    rules:
+      ingress:
+        # Gateway -> web (:3000). Selecting the pod implicitly denies other ingress.
+        - ports:
+            - port: 3000
+              protocol: TCP
+          from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: {{ .Values.networkPolicy.gatewayNamespace | quote }}
+      egress:
+        # DNS
+        - ports:
+            - port: 53
+              protocol: UDP
+            - port: 53
+              protocol: TCP
+          to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: kube-system
+        # PostgreSQL — the CNPG cluster pods or packaged subchart in this namespace
+        - ports:
+            - port: 5432
+              protocol: TCP
+        # Redis (packaged subchart or in-namespace)
+        - ports:
+            - port: 6379
+              protocol: TCP
+        # Outbound HTTP(S): bank/market-data providers, OIDC, SMTP submission, AI.
+        - ports:
+            - port: 443
+              protocol: TCP
+            - port: 80
+              protocol: TCP
+{{- end }}
+
+{{ end }}
+
+{{- $ctx := deepCopy . -}}
+{{- $_ := include "hardcoded" . | fromYaml | mergeOverwrite $ctx.Values -}}
+
+{{ include "bjw-s.common.loader.all" $ctx }}

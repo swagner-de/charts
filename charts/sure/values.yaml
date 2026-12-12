@@ -1,0 +1,169 @@
+# -- Domain Sure is reached at. Used for mailer links (APP_DOMAIN) and as the
+# default WebAuthn RP ID when webauthn.rpId is unset.
+appDomain: ""
+
+# -- Controls the local signup page (valid: open, closed, invite_only).
+# Leave "open" for first-run setup (creating the super-admin account), then
+# switch to "closed" once onboarded — either here or on the Self-Hosting
+# settings page. See docs/hosting/docker.md "Upgrading" and the Self-Hosting
+# settings page in-app.
+onboardingState: "open"
+
+# -- WebAuthn / passkey configuration. RP ID is usually the registrable
+# domain (example.com), not a full URL. Allowed origins is a comma-separated
+# list of full origins (scheme included). See docs/hosting/webauthn.md.
+webauthn:
+  rpId: ""
+  allowedOrigins: ""
+
+# -- Ingress configuration (disabled by default; prefer the Gateway API `route`).
+ingress:
+  main:
+    # -- Enable ingress
+    enabled: false
+
+# -- NetworkPolicy configuration. When enabled, restricts the pod to: ingress
+# from the gateway namespace (to :3000), and egress to DNS, the database,
+# Redis, and outbound HTTP(S) (bank/market-data providers, OIDC, SMTP, AI).
+networkPolicy:
+  # -- Create a NetworkPolicy for the app pod
+  enabled: true
+  # -- Namespace of the Gateway/ingress controller allowed to reach the app
+  gatewayNamespace: envoy-gateway-system
+
+# -- Extra environment variables (plain, non-secret). Use for the OIDC
+# redirect URI, SMTP host settings, the OpenAI-compatible endpoint/model,
+# legal URLs, etc. See https://github.com/we-promise/sure/blob/main/.env.example
+config: {}
+  # OIDC_REDIRECT_URI: "https://sure.example.com/auth/openid_connect/callback"
+  # AUTH_LOCAL_LOGIN_ENABLED: "false"
+  # SMTP_ADDRESS: "mail.example.com"
+  # SMTP_PORT: "587"
+  # SMTP_TLS_ENABLED: "true"
+  # OPENAI_URI_BASE: "https://api.llmbase.ai/v1"
+  # OPENAI_MODEL: "z-ai/glm-5.3-flash"
+
+# -- Application secrets rendered into a Secret and injected via envFrom.
+# For production, disable this and supply an existing Secret via envFromSecrets
+# (e.g. an ExternalSecret) carrying SECRET_KEY_BASE.
+secrets:
+  app:
+    # -- Create the packaged application Secret
+    enabled: true
+    stringData:
+      # -- Rails secret key base (REQUIRED). Generate with `openssl rand -hex 64`.
+      # A stable value is required: replacing it on an existing install makes
+      # sessions and encrypted data (API keys, provider tokens) unreadable.
+      SECRET_KEY_BASE: "CHANGEME"
+
+# -- Existing secrets injected as environment variables into both containers.
+# Use this to provide SECRET_KEY_BASE, OIDC client credentials, SMTP
+# credentials, and the OpenAI-compatible access token from ExternalSecrets.
+# Each entry: {name: <secret>, optional: <bool>}.
+envFromSecrets: []
+# - name: sure-app-ext
+# - name: sure-oidc-ext
+#   optional: true
+
+# -- Persistent storage configuration.
+persistence:
+  # -- Active Storage uploads (bank statement/CSV imports, PDF imports,
+  # exports), mounted at /rails/storage and shared by the web and worker
+  # containers.
+  storage:
+    # -- Enable storage persistence
+    enabled: true
+    # -- Storage volume size
+    size: 10Gi
+    # storageClass: "gp2"
+    # -- Storage access mode
+    accessMode: ReadWriteOnce
+    # -- Use an existing PVC instead of provisioning one
+    existingClaim: ""
+
+# -- Redis configuration. Uses the packaged Redis subchart by default; set
+# `enabled: false` and fill in `external` to use an existing Redis. Used as
+# the Sidekiq broker and the Rails cache store.
+redis:
+  # -- Enable the packaged Redis subchart
+  enabled: true
+  # -- Redis architecture
+  architecture: standalone
+  # -- Redis authentication
+  auth:
+    # -- Enable Redis authentication
+    enabled: true
+    # -- Redis password
+    password: "CHANGEME"  # REQUIRED: set your Redis password
+    # -- Use an existing Secret for the Redis password (instead of `password`)
+    existingSecret: ""
+    # -- Key in the existing Secret holding the Redis password (also the key in the
+    # auto-generated Secret when the packaged Redis manages its own password)
+    existingSecretPasswordKey: "redis-password"
+  # -- Redis persistence
+  persistence:
+    # -- Enable Redis persistence
+    enabled: true
+    # -- Redis volume size
+    size: 1Gi
+  # -- External Redis (used only when `redis.enabled: false`)
+  external:
+    # -- External Redis host
+    host: ""
+    # -- Reference to a Secret holding the external Redis password
+    secretKeyRef: {}
+      # name: my-redis
+      # key: redis-password
+
+# -- PostgreSQL database configuration (packaged subchart). Mutually
+# exclusive with `cnpg`.
+postgres:
+  # -- Enable packaged PostgreSQL
+  enabled: true
+  # -- PostgreSQL authentication
+  auth:
+    # -- Database username
+    username: "sure"
+    # -- Database name
+    database: "sure_production"
+    # -- Database password
+    password: "CHANGEME"  # REQUIRED: set your database password
+  # -- PostgreSQL persistence
+  persistence:
+    # -- Enable PostgreSQL persistence
+    enabled: true
+    # -- PostgreSQL volume size
+    size: 5Gi
+    # -- Storage access mode
+    accessMode: ReadWriteOnce
+
+# -- CloudNativePG database configuration. Mutually exclusive with `postgres`.
+cnpg:
+  # In case the CNPG operator is used, provide the cluster definition via
+  # rawResources and set postgres.enabled to false. The cluster name must be
+  # provided so the database connection can be auto-configured from the
+  # generated <clusterName>-app secret.
+  # -- Enable CNPG operator integration
+  enabled: false
+  # -- CNPG cluster name
+  clusterName: sure-db
+  # -- Prepend release name and chart name to clusterName (use when the CNPG
+  # cluster is deployed via rawResources and the release name differs from the chart name)
+  prependReleaseName: false
+
+# In case of CNPG
+# rawResources:
+#   db:
+#     enabled: true
+#     manifest:
+#       apiVersion: postgresql.cnpg.io/v1
+#       kind: Cluster
+#       spec:
+#         instances: 1
+#         imageCatalogRef:
+#           apiGroup: postgresql.cnpg.io
+#           kind: ClusterImageCatalog
+#           name: postgresql
+#           major: 18
+#         storage:
+#           size: 5Gi
