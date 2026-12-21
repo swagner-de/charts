@@ -1,6 +1,6 @@
 # arr-stack
 
-![Version: 0.19.0](https://img.shields.io/badge/Version-0.19.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.19.1](https://img.shields.io/badge/Version-0.19.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 Media automation stack with Sonarr, Radarr, Prowlarr, Bazarr, Flaresolverr, Configarr, and UmlautAdaptarr
 **Homepage:** <https://wiki.servarr.com/>
 
@@ -26,11 +26,11 @@ helm install arr-stack oci://ghcr.io/swagner-de/charts/arr-stack
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| bazarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/bazarr","tag":"1.6.2"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":6767}` | Bazarr subtitle management configuration |
+| bazarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/bazarr","tag":"1.6.3"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":6767}` | Bazarr subtitle management configuration |
 | bazarr.enabled | bool | `true` | Enable Bazarr |
-| bazarr.image | object | `{"repository":"ghcr.io/home-operations/bazarr","tag":"1.6.2"}` | Container image configuration |
+| bazarr.image | object | `{"repository":"ghcr.io/home-operations/bazarr","tag":"1.6.3"}` | Container image configuration |
 | bazarr.image.repository | string | `"ghcr.io/home-operations/bazarr"` | Image repository |
-| bazarr.image.tag | string | `"1.6.2"` | Image tag |
+| bazarr.image.tag | string | `"1.6.3"` | Image tag |
 | bazarr.persistence | object | `{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}}` | Persistence configuration |
 | bazarr.persistence.config.accessMode | string | `"ReadWriteOnce"` | Storage access mode |
 | bazarr.persistence.config.mountPath | string | `"/config"` | Mount path inside the container |
@@ -63,22 +63,22 @@ helm install arr-stack oci://ghcr.io/swagner-de/charts/arr-stack
 | prowlarr.persistence.config.size | string | `"100Mi"` | Volume size |
 | prowlarr.persistence.config.type | string | `"persistentVolumeClaim"` | Volume type |
 | prowlarr.port | int | `9696` | Service port |
-| radarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/radarr","tag":"7.1.0"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":7878}` | Radarr movie management configuration |
+| radarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/radarr","tag":"7.1.1"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":7878}` | Radarr movie management configuration |
 | radarr.enabled | bool | `true` | Enable Radarr |
-| radarr.image | object | `{"repository":"ghcr.io/home-operations/radarr","tag":"7.1.0"}` | Container image configuration |
+| radarr.image | object | `{"repository":"ghcr.io/home-operations/radarr","tag":"7.1.1"}` | Container image configuration |
 | radarr.image.repository | string | `"ghcr.io/home-operations/radarr"` | Image repository |
-| radarr.image.tag | string | `"7.1.0"` | Image tag |
+| radarr.image.tag | string | `"7.1.1"` | Image tag |
 | radarr.persistence | object | `{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}}` | Persistence configuration |
 | radarr.persistence.config.accessMode | string | `"ReadWriteOnce"` | Storage access mode |
 | radarr.persistence.config.mountPath | string | `"/config"` | Mount path inside the container |
 | radarr.persistence.config.size | string | `"100Mi"` | Volume size |
 | radarr.persistence.config.type | string | `"persistentVolumeClaim"` | Volume type |
 | radarr.port | int | `7878` | Service port |
-| sonarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/sonarr","tag":"5.0.0.3119"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":8989}` | Sonarr TV series management configuration |
+| sonarr | object | `{"enabled":true,"image":{"repository":"ghcr.io/home-operations/sonarr","tag":"5.0.0.3190"},"persistence":{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}},"port":8989}` | Sonarr TV series management configuration |
 | sonarr.enabled | bool | `true` | Enable Sonarr |
-| sonarr.image | object | `{"repository":"ghcr.io/home-operations/sonarr","tag":"5.0.0.3119"}` | Container image configuration |
+| sonarr.image | object | `{"repository":"ghcr.io/home-operations/sonarr","tag":"5.0.0.3190"}` | Container image configuration |
 | sonarr.image.repository | string | `"ghcr.io/home-operations/sonarr"` | Image repository |
-| sonarr.image.tag | string | `"5.0.0.3119"` | Image tag |
+| sonarr.image.tag | string | `"5.0.0.3190"` | Image tag |
 | sonarr.persistence | object | `{"config":{"accessMode":"ReadWriteOnce","mountPath":"/config","size":"100Mi","type":"persistentVolumeClaim"}}` | Persistence configuration |
 | sonarr.persistence.config.accessMode | string | `"ReadWriteOnce"` | Storage access mode |
 | sonarr.persistence.config.mountPath | string | `"/config"` | Mount path inside the container |
