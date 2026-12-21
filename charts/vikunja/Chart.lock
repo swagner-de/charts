@@ -4,6 +4,6 @@ dependencies:
   version: 5.4.0
 - name: postgres
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.24.0
-digest: sha256:7efd295a0b44407d9aba76e8282312e6b18cd512813bde167f31c83ae7bcda21
-generated: "2026-12-12T13:57:18.368269063Z"
+  version: 0.24.1
+digest: sha256:29e8d69eaea554c79bf829336acab643568e3c05486f790014eac480f1569104
+generated: "2026-12-21T12:46:39.856598706Z"
