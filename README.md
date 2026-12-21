@@ -24,14 +24,14 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [immich-public-proxy](charts/immich-public-proxy) | `0.7.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.32.2` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
-| [jellyfin](charts/jellyfin) | `0.5.0` | Free software media server for streaming movies, TV, music, and more |
-| [joplin](charts/joplin) | `0.3.4` | Self-hosted sync server for the Joplin note-taking app |
+| [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
+| [joplin](charts/joplin) | `0.4.0` | Self-hosted sync server for the Joplin note-taking app |
 | [linkwarden](charts/linkwarden) | `0.17.1` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
-| [llama-cpp](charts/llama-cpp) | `0.2.0` | Run a llama.cpp server with a cached GGUF model |
+| [llama-cpp](charts/llama-cpp) | `0.3.0` | Run a llama.cpp server with a cached GGUF model |
 | [mealie](charts/mealie) | `0.41.2` | Self-hosted recipe manager and meal planner |
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.2.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.5.1` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
-| [mtls-socks](charts/mtls-socks) | `0.4.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
+| [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
 | [music-assistant](charts/music-assistant) | `0.7.0` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.5.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.92.4` | Document management system with OCR and full-text search |
