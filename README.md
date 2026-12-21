@@ -12,24 +12,24 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [akvorado](charts/akvorado) | `0.9.0` | NetFlow/IPFIX/sFlow collector with ClickHouse analytics |
 | [arr-stack](charts/arr-stack) | `0.19.1` | Media automation stack with Sonarr, Radarr, Prowlarr, Bazarr, Flaresolverr, Configarr, and UmlautAdaptarr |
 | [carconnectivity](charts/carconnectivity) | `0.6.0` | Car telemetry data retrieval with plugin support (VW, ABRP, WebUI) |
-| [dawarich](charts/dawarich) | `0.23.0` | Self-hosted location history tracker and Google Timeline alternative |
-| [emby](charts/emby) | `0.4.2` | Emby media server for streaming movies, TV, music, and more |
-| [evcc](charts/evcc) | `0.3.0` | Local EV charging and home energy management |
-| [flowcus](charts/flowcus) | `0.5.1` | Lightweight NetFlow/IPFIX collector with embedded web UI and columnar storage |
+| [dawarich](charts/dawarich) | `0.23.2` | Self-hosted location history tracker and Google Timeline alternative |
+| [emby](charts/emby) | `0.5.0` | Emby media server for streaming movies, TV, music, and more |
+| [evcc](charts/evcc) | `0.4.0` | Local EV charging and home energy management |
+| [flowcus](charts/flowcus) | `0.6.0` | Lightweight NetFlow/IPFIX collector with embedded web UI and columnar storage |
 | [freeradius](charts/freeradius) | `0.4.1` | FreeRADIUS server with LDAP backend for WPA Enterprise and MAC authentication |
-| [ghostfolio](charts/ghostfolio) | `0.83.0` | Open source wealth management software |
+| [ghostfolio](charts/ghostfolio) | `0.83.2` | Open source wealth management software |
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.5.1` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.31.6` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
 | [homepage](charts/homepage) | `0.19.0` | Customizable application dashboard for your homelab |
-| [immich-public-proxy](charts/immich-public-proxy) | `0.6.0` | Public sharing proxy for Immich |
+| [immich-public-proxy](charts/immich-public-proxy) | `0.7.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.32.2` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.5.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.3.4` | Self-hosted sync server for the Joplin note-taking app |
 | [linkwarden](charts/linkwarden) | `0.17.1` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
 | [llama-cpp](charts/llama-cpp) | `0.2.0` | Run a llama.cpp server with a cached GGUF model |
-| [mealie](charts/mealie) | `0.41.0` | Self-hosted recipe manager and meal planner |
-| [mikrotik-mcp](charts/mikrotik-mcp) | `0.1.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
+| [mealie](charts/mealie) | `0.41.2` | Self-hosted recipe manager and meal planner |
+| [mikrotik-mcp](charts/mikrotik-mcp) | `0.2.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.5.1` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.4.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
 | [music-assistant](charts/music-assistant) | `0.6.9` | Music Assistant - free, opensource Media player for your local music and online music providers |
@@ -44,7 +44,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [splitpro](charts/splitpro) | `0.6.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
 | [tuwunel](charts/tuwunel) | `0.3.1` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
-| [vikunja](charts/vikunja) | `0.10.0` | Self-hosted to-do list and task management application |
+| [vikunja](charts/vikunja) | `0.10.2` | Self-hosted to-do list and task management application |
 | [wanderer](charts/wanderer) | `0.18.2` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.6.1` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.16.2` | Zigbee-to-MQTT bridge for smart home devices |
