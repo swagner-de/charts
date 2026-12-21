@@ -16,11 +16,11 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [emby](charts/emby) | `0.5.0` | Emby media server for streaming movies, TV, music, and more |
 | [evcc](charts/evcc) | `0.4.0` | Local EV charging and home energy management |
 | [flowcus](charts/flowcus) | `0.6.0` | Lightweight NetFlow/IPFIX collector with embedded web UI and columnar storage |
-| [freeradius](charts/freeradius) | `0.4.1` | FreeRADIUS server with LDAP backend for WPA Enterprise and MAC authentication |
+| [freeradius](charts/freeradius) | `0.5.0` | FreeRADIUS server with LDAP backend for WPA Enterprise and MAC authentication |
 | [ghostfolio](charts/ghostfolio) | `0.83.2` | Open source wealth management software |
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.5.1` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.31.6` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
-| [homepage](charts/homepage) | `0.19.0` | Customizable application dashboard for your homelab |
+| [homepage](charts/homepage) | `0.20.0` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.7.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.32.2` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
