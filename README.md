@@ -45,7 +45,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
 | [tuwunel](charts/tuwunel) | `0.3.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
 | [vikunja](charts/vikunja) | `0.10.0` | Self-hosted to-do list and task management application |
-| [wanderer](charts/wanderer) | `0.18.1` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
+| [wanderer](charts/wanderer) | `0.18.2` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.6.0` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.16.2` | Zigbee-to-MQTT bridge for smart home devices |
 <!-- charts-table-end -->
