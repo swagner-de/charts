@@ -36,10 +36,10 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [netra](charts/netra) | `0.6.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.92.4` | Document management system with OCR and full-text search |
 | [powerdns-auth](charts/powerdns-auth) | `0.11.2` | PowerDNS authoritative DNS server with LMDB backend and external-dns support |
-| [powerdns-recursor](charts/powerdns-recursor) | `0.5.4` | PowerDNS recursive DNS resolver with DNSSEC validation |
-| [qbittorrent](charts/qbittorrent) | `0.8.1` | BitTorrent client with web UI and optional VPN (gluetun) sidecar |
+| [powerdns-recursor](charts/powerdns-recursor) | `0.6.0` | PowerDNS recursive DNS resolver with DNSSEC validation |
+| [qbittorrent](charts/qbittorrent) | `0.9.0` | BitTorrent client with web UI and optional VPN (gluetun) sidecar |
 | [samba](charts/samba) | `0.5.1` | Multi-user Samba SMB file server with per-share encryption and Time Machine support |
-| [searxng](charts/searxng) | `0.3.0` | Privacy-respecting metasearch engine |
+| [searxng](charts/searxng) | `0.4.0` | Privacy-respecting metasearch engine |
 | [skel](charts/skel) | `0.5.0` | Skeleton chart template for creating new charts |
 | [splitpro](charts/splitpro) | `0.6.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
