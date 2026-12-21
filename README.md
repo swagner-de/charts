@@ -32,7 +32,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.2.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.5.1` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.4.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
-| [music-assistant](charts/music-assistant) | `0.6.9` | Music Assistant - free, opensource Media player for your local music and online music providers |
+| [music-assistant](charts/music-assistant) | `0.7.0` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.5.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.92.4` | Document management system with OCR and full-text search |
 | [powerdns-auth](charts/powerdns-auth) | `0.11.2` | PowerDNS authoritative DNS server with LMDB backend and external-dns support |
