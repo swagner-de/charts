@@ -41,7 +41,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [samba](charts/samba) | `0.5.1` | Multi-user Samba SMB file server with per-share encryption and Time Machine support |
 | [searxng](charts/searxng) | `0.4.0` | Privacy-respecting metasearch engine |
 | [skel](charts/skel) | `0.6.0` | Skeleton chart template for creating new charts |
-| [splitpro](charts/splitpro) | `0.6.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
+| [splitpro](charts/splitpro) | `0.7.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
 | [tuwunel](charts/tuwunel) | `0.3.1` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
 | [vikunja](charts/vikunja) | `0.10.2` | Self-hosted to-do list and task management application |
