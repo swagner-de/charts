@@ -9,7 +9,7 @@ sonarr:
     # -- Image repository
     repository: ghcr.io/home-operations/sonarr
     # -- Image tag
-    tag: '5.0.0.3119'
+    tag: '5.0.0.3190'
   # -- Persistence configuration
   persistence:
     config:
@@ -34,7 +34,7 @@ radarr:
     # -- Image repository
     repository: ghcr.io/home-operations/radarr
     # -- Image tag
-    tag: '7.1.0'
+    tag: '7.1.1'
   # -- Persistence configuration
   persistence:
     config:
@@ -96,7 +96,7 @@ bazarr:
     # -- Image repository
     repository: ghcr.io/home-operations/bazarr
     # -- Image tag
-    tag: '1.6.2'
+    tag: '1.6.3'
   # -- Persistence configuration
   persistence:
     config:
