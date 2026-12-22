@@ -44,7 +44,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [splitpro](charts/splitpro) | `0.7.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
 | [tuwunel](charts/tuwunel) | `0.4.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
-| [vikunja](charts/vikunja) | `0.10.2` | Self-hosted to-do list and task management application |
+| [vikunja](charts/vikunja) | `0.11.0` | Self-hosted to-do list and task management application |
 | [wanderer](charts/wanderer) | `0.19.0` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.6.1` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.17.0` | Zigbee-to-MQTT bridge for smart home devices |
