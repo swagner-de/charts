@@ -1,6 +1,6 @@
 # music-assistant
 
-![Version: 0.7.0](https://img.shields.io/badge/Version-0.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.11.1](https://img.shields.io/badge/AppVersion-2.11.1-informational?style=flat-square)
+![Version: 0.8.0](https://img.shields.io/badge/Version-0.8.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.11.1](https://img.shields.io/badge/AppVersion-2.11.1-informational?style=flat-square)
 Music Assistant - free, opensource Media player for your local music and online music providers
 **Homepage:** <https://www.music-assistant.io/>
 
@@ -19,7 +19,7 @@ helm install music-assistant oci://ghcr.io/swagner-de/charts/music-assistant
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://bjw-s-labs.github.io/helm-charts/ | common | 5.3.0 |
+| https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
 
 ## Values
 

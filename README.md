@@ -32,7 +32,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.3.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.6.0` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
-| [music-assistant](charts/music-assistant) | `0.7.0` | Music Assistant - free, opensource Media player for your local music and online music providers |
+| [music-assistant](charts/music-assistant) | `0.8.0` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.6.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.93.0` | Document management system with OCR and full-text search |
 | [powerdns-auth](charts/powerdns-auth) | `0.12.0` | PowerDNS authoritative DNS server with LMDB backend and external-dns support |
@@ -43,7 +43,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [skel](charts/skel) | `0.6.0` | Skeleton chart template for creating new charts |
 | [splitpro](charts/splitpro) | `0.7.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
 | [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
-| [tuwunel](charts/tuwunel) | `0.3.1` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
+| [tuwunel](charts/tuwunel) | `0.4.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
 | [vikunja](charts/vikunja) | `0.10.2` | Self-hosted to-do list and task management application |
 | [wanderer](charts/wanderer) | `0.18.2` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.6.1` | Wyoming speech services for Home Assistant Assist |
