@@ -2,7 +2,7 @@ apiVersion: v2
 name: mikrotik-mcp
 description: MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute.
 type: application
-version: 0.2.0
+version: 0.3.0
 # renovate: image=ghcr.io/wiresage/mikrotik-mcp
 appVersion: "0.40.0"
 sources:
@@ -10,7 +10,7 @@ sources:
   - https://github.com/wiresage/mikrotik-mcp
 dependencies:
   - name: common
-    version: 5.3.0
+    version: 5.4.0
     repository: https://bjw-s-labs.github.io/helm-charts/
 maintainers:
   - name: swagner-de
