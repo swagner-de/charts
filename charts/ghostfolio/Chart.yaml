@@ -2,12 +2,12 @@ apiVersion: v2
 name: ghostfolio
 description: Open source wealth management software
 type: application
-version: 0.83.2
+version: 0.84.0
 home: https://ghostfol.io/
 sources:
   - https://github.com/swagner-de/charts
 # renovate: image=docker.io/ghostfolio/ghostfolio
-appVersion: '3.104.0'
+appVersion: '3.108.0'
 dependencies:
   - name: common
     version: 5.4.0
