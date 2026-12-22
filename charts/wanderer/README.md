@@ -1,6 +1,6 @@
 # wanderer
 
-![Version: 0.18.2](https://img.shields.io/badge/Version-0.18.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.21.2](https://img.shields.io/badge/AppVersion-v0.21.2-informational?style=flat-square)
+![Version: 0.19.0](https://img.shields.io/badge/Version-0.19.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.21.2](https://img.shields.io/badge/AppVersion-v0.21.2-informational?style=flat-square)
 Self-hosted trail database and route planner for hiking, biking and other outdoor activities
 **Homepage:** <https://wanderer.to/>
 
@@ -41,7 +41,7 @@ helm install wanderer oci://ghcr.io/swagner-de/charts/wanderer
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://bjw-s-labs.github.io/helm-charts/ | common | 5.3.0 |
+| https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
 
 ## Values
 
