@@ -21,7 +21,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.6.0` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.31.6` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
 | [homepage](charts/homepage) | `0.20.0` | Customizable application dashboard for your homelab |
-| [immich-public-proxy](charts/immich-public-proxy) | `0.7.0` | Public sharing proxy for Immich |
+| [immich-public-proxy](charts/immich-public-proxy) | `0.8.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.32.2` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
