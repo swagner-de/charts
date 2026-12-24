@@ -26,9 +26,9 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [invidious](charts/invidious) | `0.21.4` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.4.0` | Self-hosted sync server for the Joplin note-taking app |
-| [linkwarden](charts/linkwarden) | `0.17.3` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
+| [linkwarden](charts/linkwarden) | `0.17.5` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
 | [llama-cpp](charts/llama-cpp) | `0.3.0` | Run a llama.cpp server with a cached GGUF model |
-| [mealie](charts/mealie) | `0.42.0` | Self-hosted recipe manager and meal planner |
+| [mealie](charts/mealie) | `0.42.2` | Self-hosted recipe manager and meal planner |
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.3.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.6.0` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
