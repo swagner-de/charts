@@ -815,6 +815,9 @@ configMaps:
 {{- if .Values.clickhouse.maxMemoryUsage }}
           <max_server_memory_usage>{{ .Values.clickhouse.maxMemoryUsage }}</max_server_memory_usage>
 {{- end }}
+{{- with .Values.clickhouse.extraConfig }}
+{{ . | indent 10 }}
+{{- end }}
         </clickhouse>
       users.xml: |
         <clickhouse>

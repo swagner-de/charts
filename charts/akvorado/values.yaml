@@ -99,6 +99,9 @@ clickhouse:
     # storageClass: ""
   # -- Maximum server memory usage (bytes, 0 = auto)
   maxMemoryUsage: 0
+  # -- Raw XML elements appended inside the <clickhouse> root of the server config
+  # (e.g. <logger><level>warning</level></logger>, <background_pool_size>).
+  extraConfig: ""
   auth:
     # -- ClickHouse username for akvorado
     username: akvorado
