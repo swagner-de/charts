@@ -1,6 +1,6 @@
 # paperless
 
-![Version: 0.93.1](https://img.shields.io/badge/Version-0.93.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.6.3](https://img.shields.io/badge/AppVersion-3.6.3-informational?style=flat-square)
+![Version: 0.93.3](https://img.shields.io/badge/Version-0.93.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.6.3](https://img.shields.io/badge/AppVersion-3.6.3-informational?style=flat-square)
 Document management system with OCR and full-text search
 **Homepage:** <https://docs.paperless-ngx.com/>
 
@@ -23,8 +23,8 @@ helm install paperless oci://ghcr.io/swagner-de/charts/paperless
 | Repository | Name | Version |
 |------------|------|---------|
 | https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
-| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.1 |
-| oci://registry-1.docker.io/cloudpirates | redis | 0.42.8 |
+| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.2 |
+| oci://registry-1.docker.io/cloudpirates | redis | 0.42.11 |
 
 ## Values
 

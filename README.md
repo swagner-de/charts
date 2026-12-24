@@ -23,7 +23,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [homepage](charts/homepage) | `0.20.0` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.8.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.33.0` | Self-hosted photo and video backup solution with machine learning |
-| [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
+| [invidious](charts/invidious) | `0.21.4` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.4.0` | Self-hosted sync server for the Joplin note-taking app |
 | [linkwarden](charts/linkwarden) | `0.17.3` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
@@ -34,7 +34,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
 | [music-assistant](charts/music-assistant) | `0.8.1` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.6.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
-| [paperless](charts/paperless) | `0.93.1` | Document management system with OCR and full-text search |
+| [paperless](charts/paperless) | `0.93.3` | Document management system with OCR and full-text search |
 | [powerdns-auth](charts/powerdns-auth) | `0.12.0` | PowerDNS authoritative DNS server with LMDB backend and external-dns support |
 | [powerdns-recursor](charts/powerdns-recursor) | `0.6.0` | PowerDNS recursive DNS resolver with DNSSEC validation |
 | [qbittorrent](charts/qbittorrent) | `0.9.0` | BitTorrent client with web UI and optional VPN (gluetun) sidecar |
@@ -42,9 +42,9 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [searxng](charts/searxng) | `0.4.0` | Privacy-respecting metasearch engine |
 | [skel](charts/skel) | `0.6.0` | Skeleton chart template for creating new charts |
 | [splitpro](charts/splitpro) | `0.7.0` | SplitPro — self-hosted open source alternative to Splitwise for sharing expenses |
-| [sure](charts/sure) | `0.2.2` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
+| [sure](charts/sure) | `0.2.4` | Self-hosted personal finance and budgeting app (community fork of Maybe Finance) |
 | [tuwunel](charts/tuwunel) | `0.4.0` | Tuwunel Matrix homeserver (successor to conduwuit), hardened and configured via TOML |
-| [vikunja](charts/vikunja) | `0.11.0` | Self-hosted to-do list and task management application |
+| [vikunja](charts/vikunja) | `0.11.2` | Self-hosted to-do list and task management application |
 | [wanderer](charts/wanderer) | `0.19.0` | Self-hosted trail database and route planner for hiking, biking and other outdoor activities |
 | [wyoming](charts/wyoming) | `0.6.1` | Wyoming speech services for Home Assistant Assist |
 | [zigbee2mqtt](charts/zigbee2mqtt) | `0.17.0` | Zigbee-to-MQTT bridge for smart home devices |

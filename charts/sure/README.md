@@ -1,6 +1,6 @@
 # sure
 
-![Version: 0.2.2](https://img.shields.io/badge/Version-0.2.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.7](https://img.shields.io/badge/AppVersion-0.7.7-informational?style=flat-square)
+![Version: 0.2.4](https://img.shields.io/badge/Version-0.2.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.7](https://img.shields.io/badge/AppVersion-0.7.7-informational?style=flat-square)
 Self-hosted personal finance and budgeting app (community fork of Maybe Finance)
 **Homepage:** <https://sure.am/>
 
@@ -65,8 +65,8 @@ helm install sure oci://ghcr.io/swagner-de/charts/sure
 | Repository | Name | Version |
 |------------|------|---------|
 | https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
-| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.1 |
-| oci://registry-1.docker.io/cloudpirates | redis | 0.42.8 |
+| oci://registry-1.docker.io/cloudpirates | postgres | 0.24.2 |
+| oci://registry-1.docker.io/cloudpirates | redis | 0.42.11 |
 
 ## Values
 
