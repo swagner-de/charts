@@ -22,7 +22,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [homeassistant](charts/homeassistant) | `1.32.0` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
 | [homepage](charts/homepage) | `0.20.0` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.8.0` | Public sharing proxy for Immich |
-| [immich](charts/immich) | `0.32.4` | Self-hosted photo and video backup solution with machine learning |
+| [immich](charts/immich) | `0.33.0` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.2` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.4.0` | Self-hosted sync server for the Joplin note-taking app |
@@ -32,7 +32,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.3.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.6.0` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
-| [music-assistant](charts/music-assistant) | `0.8.0` | Music Assistant - free, opensource Media player for your local music and online music providers |
+| [music-assistant](charts/music-assistant) | `0.8.1` | Music Assistant - free, opensource Media player for your local music and online music providers |
 | [netra](charts/netra) | `0.6.0` | ASN traffic analysis dashboard for NetFlow/IPFIX flow data |
 | [paperless](charts/paperless) | `0.93.1` | Document management system with OCR and full-text search |
 | [powerdns-auth](charts/powerdns-auth) | `0.12.0` | PowerDNS authoritative DNS server with LMDB backend and external-dns support |
