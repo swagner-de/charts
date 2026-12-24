@@ -17,7 +17,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [evcc](charts/evcc) | `0.4.0` | Local EV charging and home energy management |
 | [flowcus](charts/flowcus) | `0.6.0` | Lightweight NetFlow/IPFIX collector with embedded web UI and columnar storage |
 | [freeradius](charts/freeradius) | `0.5.0` | FreeRADIUS server with LDAP backend for WPA Enterprise and MAC authentication |
-| [ghostfolio](charts/ghostfolio) | `0.84.0` | Open source wealth management software |
+| [ghostfolio](charts/ghostfolio) | `0.84.2` | Open source wealth management software |
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.6.0` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.32.0` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
 | [homepage](charts/homepage) | `0.21.0` | Customizable application dashboard for your homelab |
@@ -29,7 +29,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [linkwarden](charts/linkwarden) | `0.17.5` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
 | [llama-cpp](charts/llama-cpp) | `0.3.0` | Run a llama.cpp server with a cached GGUF model |
 | [mealie](charts/mealie) | `0.42.2` | Self-hosted recipe manager and meal planner |
-| [mikrotik-mcp](charts/mikrotik-mcp) | `0.3.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
+| [mikrotik-mcp](charts/mikrotik-mcp) | `0.4.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
 | [mosquitto](charts/mosquitto) | `0.6.0` | Eclipse Mosquitto MQTT broker with TLS and password authentication |
 | [mtls-socks](charts/mtls-socks) | `0.5.0` | SOCKS5 proxy exposed only over mutually-authenticated TLS via ghostunnel, with cert-manager-issued per-user client certificates |
 | [music-assistant](charts/music-assistant) | `0.8.1` | Music Assistant - free, opensource Media player for your local music and online music providers |
