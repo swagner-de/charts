@@ -1,6 +1,6 @@
 # akvorado
 
-![Version: 0.9.0](https://img.shields.io/badge/Version-0.9.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.1](https://img.shields.io/badge/AppVersion-2.4.1-informational?style=flat-square)
+![Version: 0.10.0](https://img.shields.io/badge/Version-0.10.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.1](https://img.shields.io/badge/AppVersion-2.4.1-informational?style=flat-square)
 NetFlow/IPFIX/sFlow collector with ClickHouse analytics
 **Homepage:** <https://github.com/akvorado/akvorado>
 
@@ -58,11 +58,12 @@ helm install akvorado oci://ghcr.io/swagner-de/charts/akvorado
 | akvorado.outlet | object | `{"core":{"default-sampling-rate":0,"exporter-classifiers":[],"interface-classifiers":[]},"metadata":{"providers":[{"type":"snmp"}]},"routing":{"provider":{"receive-buffer":212992,"type":"bmp"}}}` | Outlet metadata/routing configuration |
 | akvorado.outlet.core.default-sampling-rate | int | `0` | Default sampling rate when exporter doesn't advertise one (0 = reject flows without rate) |
 | akvorado.resolutions | list | `[{"interval":0,"ttl":"360h"},{"interval":"1m","ttl":"168h"},{"interval":"5m","ttl":"2160h"},{"interval":"1h","ttl":"8640h"}]` | ClickHouse data retention |
-| clickhouse | object | `{"auth":{"existingSecret":"","existingSecretKey":"password","password":"","username":"akvorado"},"maxMemoryUsage":0,"persistence":{"size":"50Gi"}}` | ClickHouse configuration |
+| clickhouse | object | `{"auth":{"existingSecret":"","existingSecretKey":"password","password":"","username":"akvorado"},"extraConfig":"","maxMemoryUsage":0,"persistence":{"size":"50Gi"}}` | ClickHouse configuration |
 | clickhouse.auth.existingSecret | string | `""` | Existing secret with ClickHouse password (key defined by existingSecretKey) |
 | clickhouse.auth.existingSecretKey | string | `"password"` | Key in the existing secret |
 | clickhouse.auth.password | string | `""` | Password (used if existingSecret is empty; chart will create a Secret) |
 | clickhouse.auth.username | string | `"akvorado"` | ClickHouse username for akvorado |
+| clickhouse.extraConfig | string | `""` | Raw XML elements appended inside the <clickhouse> root of the server config (e.g. <logger><level>warning</level></logger>, <background_pool_size>). |
 | clickhouse.maxMemoryUsage | int | `0` | Maximum server memory usage (bytes, 0 = auto) |
 | clickhouse.persistence.size | string | `"50Gi"` | Storage size for ClickHouse data |
 | console | object | `{"persistence":{"enabled":false,"existingClaim":"","size":"1Gi","storageClass":""},"replicas":1}` | Console configuration |
