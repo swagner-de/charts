@@ -26,7 +26,7 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [invidious](charts/invidious) | `0.21.4` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
 | [joplin](charts/joplin) | `0.5.0` | Self-hosted sync server for the Joplin note-taking app |
-| [linkwarden](charts/linkwarden) | `0.17.5` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
+| [linkwarden](charts/linkwarden) | `0.18.0` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
 | [llama-cpp](charts/llama-cpp) | `0.3.0` | Run a llama.cpp server with a cached GGUF model |
 | [mealie](charts/mealie) | `0.42.2` | Self-hosted recipe manager and meal planner |
 | [mikrotik-mcp](charts/mikrotik-mcp) | `0.4.0` | MCP server for managing MikroTik RouterOS devices over SSH, exposed over HTTP behind a Gateway API HTTPRoute. |
