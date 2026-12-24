@@ -59,7 +59,7 @@ prowlarr:
     # -- Image repository
     repository: ghcr.io/home-operations/prowlarr
     # -- Image tag
-    tag: '3.2.0.5840'
+    tag: '3.2.1.5871'
   persistence:
     config:
       # -- Volume type
