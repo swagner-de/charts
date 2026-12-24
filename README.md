@@ -20,12 +20,12 @@ A collection of Helm charts for self-hosted applications, built on the [bjw-s co
 | [ghostfolio](charts/ghostfolio) | `0.84.0` | Open source wealth management software |
 | [home-assistant-matter-hub](charts/home-assistant-matter-hub) | `0.6.0` | Matter bridge for Home Assistant with mDNS support via Layer 2 network attachment |
 | [homeassistant](charts/homeassistant) | `1.32.0` | Home automation platform with optional LDAP, Matter bridge, and CNPG database support |
-| [homepage](charts/homepage) | `0.20.0` | Customizable application dashboard for your homelab |
+| [homepage](charts/homepage) | `0.21.0` | Customizable application dashboard for your homelab |
 | [immich-public-proxy](charts/immich-public-proxy) | `0.8.0` | Public sharing proxy for Immich |
 | [immich](charts/immich) | `0.33.0` | Self-hosted photo and video backup solution with machine learning |
 | [invidious](charts/invidious) | `0.21.4` | Privacy-focused alternative YouTube frontend with companion service and PostgreSQL |
 | [jellyfin](charts/jellyfin) | `0.6.0` | Free software media server for streaming movies, TV, music, and more |
-| [joplin](charts/joplin) | `0.4.0` | Self-hosted sync server for the Joplin note-taking app |
+| [joplin](charts/joplin) | `0.5.0` | Self-hosted sync server for the Joplin note-taking app |
 | [linkwarden](charts/linkwarden) | `0.17.5` | Self-hosted collaborative bookmark manager to collect, organize and archive webpages |
 | [llama-cpp](charts/llama-cpp) | `0.3.0` | Run a llama.cpp server with a cached GGUF model |
 | [mealie](charts/mealie) | `0.42.2` | Self-hosted recipe manager and meal planner |
