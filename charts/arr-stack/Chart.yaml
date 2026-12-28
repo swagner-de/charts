@@ -2,13 +2,13 @@ apiVersion: v2
 name: arr-stack
 description: Media automation stack with Sonarr, Radarr, Prowlarr, Bazarr, Flaresolverr, Configarr, and UmlautAdaptarr
 type: application
-version: 0.19.3
+version: 0.20.0
 home: https://wiki.servarr.com/
 sources:
   - https://github.com/swagner-de/charts
 dependencies:
   - name: common
-    version: 5.4.0
+    version: 5.5.1
     repository: https://bjw-s-labs.github.io/helm-charts/
 maintainers:
   - name: swagner-de
