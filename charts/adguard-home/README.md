@@ -1,6 +1,6 @@
 # adguard-home
 
-![Version: 0.14.1](https://img.shields.io/badge/Version-0.14.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.3](https://img.shields.io/badge/AppVersion-1.0.3-informational?style=flat-square)
+![Version: 0.15.0](https://img.shields.io/badge/Version-0.15.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.3](https://img.shields.io/badge/AppVersion-1.0.3-informational?style=flat-square)
 DNS-level ad and tracker blocking with optional Prometheus exporter
 **Homepage:** <https://github.com/AdguardTeam/AdGuardHome>
 
@@ -21,7 +21,7 @@ helm install adguard-home oci://ghcr.io/swagner-de/charts/adguard-home
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
+| https://bjw-s-labs.github.io/helm-charts/ | common | 5.5.2 |
 
 ## Values
 
