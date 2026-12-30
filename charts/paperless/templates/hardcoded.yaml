@@ -215,7 +215,7 @@ controllers:
             - ALL
         image:
           repository: docker.io/gotenberg/gotenberg
-          tag: 9.18
+          tag: 9.19
         command:
           - gotenberg
         args:
