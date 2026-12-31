@@ -2,13 +2,13 @@ apiVersion: v2
 name: sure
 description: Self-hosted personal finance and budgeting app (community fork of Maybe Finance)
 type: application
-version: 0.2.4
+version: 0.2.5
 home: https://sure.am/
 sources:
   - https://github.com/swagner-de/charts
   - https://github.com/we-promise/sure
 # renovate: image=ghcr.io/we-promise/sure
-appVersion: '0.7.7'
+appVersion: '0.7.8'
 dependencies:
   - name: common
     version: 5.4.0
