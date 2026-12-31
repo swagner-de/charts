@@ -1,6 +1,6 @@
 # ghostfolio
 
-![Version: 0.87.0](https://img.shields.io/badge/Version-0.87.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.111.0](https://img.shields.io/badge/AppVersion-3.111.0-informational?style=flat-square)
+![Version: 0.88.0](https://img.shields.io/badge/Version-0.88.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.111.0](https://img.shields.io/badge/AppVersion-3.111.0-informational?style=flat-square)
 Open source wealth management software
 **Homepage:** <https://ghostfol.io/>
 
@@ -20,8 +20,8 @@ helm install ghostfolio oci://ghcr.io/swagner-de/charts/ghostfolio
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://bjw-s-labs.github.io/helm-charts/ | common | 5.4.0 |
-| oci://registry-1.docker.io/cloudpirates | redis | 0.42.11 |
+| https://bjw-s-labs.github.io/helm-charts/ | common | 5.5.2 |
+| oci://registry-1.docker.io/cloudpirates | redis | 0.42.16 |
 
 ## Values
 
