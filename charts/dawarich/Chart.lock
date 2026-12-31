@@ -4,6 +4,6 @@ dependencies:
   version: 5.5.2
 - name: redis
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.42.11
-digest: sha256:ed04c87f7c2d025dd22a96f0cfb611d740f6e6d94213b2a05c89ef15265984d9
-generated: "2026-12-30T22:54:41.267391201Z"
+  version: 0.42.16
+digest: sha256:c14edf0bd49634aa15009bd4f2493f6ca457f9af7194463c02f814bf1177df22
+generated: "2026-12-31T15:43:17.656096002Z"
