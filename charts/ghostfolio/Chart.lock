@@ -1,9 +1,9 @@
 dependencies:
 - name: common
   repository: https://bjw-s-labs.github.io/helm-charts/
-  version: 5.4.0
+  version: 5.5.2
 - name: redis
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.42.11
-digest: sha256:ae69c1911f311e5ac53325cd51938856090762bdc3e87472690506a0c67d8be2
-generated: "2026-12-24T10:18:45.587487137Z"
+  version: 0.42.16
+digest: sha256:c14edf0bd49634aa15009bd4f2493f6ca457f9af7194463c02f814bf1177df22
+generated: "2026-12-31T18:08:52.994659945Z"
